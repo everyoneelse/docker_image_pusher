@@ -80,4 +80,5 @@
 #postgres:16.15-bookworm
 #grafana/grafana:13.2.4
 #prom/prometheus:v3.15.1
-vllm/vllm-openai:v0.14.0
+#vllm/vllm-openai:v0.14.0
+vllm/vllm-omni:v0.34.0
