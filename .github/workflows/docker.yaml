@@ -18,6 +18,23 @@ jobs:
     name: Pull
     runs-on: ubuntu-latest
     steps:
+    - name: Check and free disk space
+      if: runner.environment == 'github-hosted' && runner.os == 'Linux'
+      shell: bash
+      run: |
+        # 检查剩余空间、inode 和 Docker 占用
+        df -h
+        df -i
+        docker system df
+    
+        # 仅在后续步骤不需要这些 SDK 时删除
+        sudo rm -rf /usr/local/lib/android
+        sudo rm -rf /usr/share/dotnet
+        sudo apt-get clean
+    
+        # 查看清理后的剩余空间
+        df -h
+    
     - name: Before freeing up disk space
       run: |
         echo "Before freeing up disk space"
