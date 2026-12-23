@@ -83,4 +83,4 @@
 #vllm/vllm-openai:v0.14.0
 #vllm/vllm-omni:v0.34.0
 #nginx:1.31.11
-nginx:apline
+nginx:alpine
